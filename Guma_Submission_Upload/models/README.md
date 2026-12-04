@@ -1,0 +1,1 @@
+The trained model file is omitted from this compact upload package because it is larger than GitHub browser upload limits. From the project root, run `python train_model.py` to create `models/guma_model.joblib` before launching `python app.py`.

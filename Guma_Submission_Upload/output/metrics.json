@@ -1,0 +1,123 @@
+{
+  "model_type": "TF-IDF + SGD log-loss chapter classifier with within-chapter tariff ranking",
+  "scikit_learn_version": "1.6.1",
+  "tariff_vintage": "EAC CET 2022 base with structural and description updates through June 2025",
+  "catalog_rows": 5708,
+  "catalog_unique_codes": 5708,
+  "catalog_missing_cells": 0,
+  "catalog_duplicate_rows": 0,
+  "catalog_duplicate_codes": 0,
+  "catalog_codes_with_empty_description": 0,
+  "classifier_target": "2-digit HS chapter derived from each EAC tariff code",
+  "classifier_classes": 96,
+  "classifier_split": {
+    "method": "stratified tariff-row holdout",
+    "train_rows": 4566,
+    "test_rows": 1142,
+    "random_state": 42
+  },
+  "classifier_tuning": {
+    "method": "development split within training partition",
+    "fit_rows": 3652,
+    "dev_rows": 914,
+    "scores": [
+      {
+        "C": 0.1,
+        "n": 914,
+        "accuracy_top1": 0.9048140043763676,
+        "macro_f1_top1": 0.8991579909076477,
+        "accuracy_top3": 0.9748358862144421,
+        "accuracy_top5": 0.9890590809628009
+      },
+      {
+        "C": 1.0,
+        "n": 914,
+        "accuracy_top1": 0.949671772428884,
+        "macro_f1_top1": 0.9452368454386885,
+        "accuracy_top3": 0.9934354485776805,
+        "accuracy_top5": 0.9945295404814004
+      },
+      {
+        "C": 10.0,
+        "n": 914,
+        "accuracy_top1": 0.9901531728665208,
+        "macro_f1_top1": 0.9870698630981237,
+        "accuracy_top3": 0.9945295404814004,
+        "accuracy_top5": 0.9945295404814004
+      }
+    ]
+  },
+  "chosen_classifier_C": 10.0,
+  "internal_classifier_test": {
+    "n": 1142,
+    "accuracy_top1": 0.9964973730297724,
+    "macro_f1_top1": 0.9933258004465435,
+    "accuracy_top3": 1.0,
+    "accuracy_top5": 1.0
+  },
+  "harmonized_system_rows": 6940,
+  "harmonized_system_missing_cells": 0,
+  "harmonized_system_duplicate_rows": 0,
+  "harmonized_system_level_counts": {
+    "2": 97,
+    "4": 1229,
+    "5": 1,
+    "6": 5613
+  },
+  "harmonized_system_description_length": {
+    "min": 3,
+    "median": 95.0,
+    "mean": 103.39,
+    "max": 255
+  },
+  "declaration_examples": 45,
+  "declaration_duplicate_rows": 2,
+  "declaration_codes_present_in_catalog": 42,
+  "declaration_dev_rows": 21,
+  "declaration_test_rows": 24,
+  "declaration_test_unique_descriptions": 22,
+  "chapters_to_search_tuning": [
+    {
+      "chapters_searched": 1,
+      "dev_rows": 21,
+      "chapter_top1": 0.14285714285714285,
+      "chapter_top3": 0.42857142857142855,
+      "code_top1": 0.0,
+      "code_top5": 0.09523809523809523
+    },
+    {
+      "chapters_searched": 3,
+      "dev_rows": 21,
+      "chapter_top1": 0.14285714285714285,
+      "chapter_top3": 0.42857142857142855,
+      "code_top1": 0.047619047619047616,
+      "code_top5": 0.2857142857142857
+    },
+    {
+      "chapters_searched": 5,
+      "dev_rows": 21,
+      "chapter_top1": 0.14285714285714285,
+      "chapter_top3": 0.42857142857142855,
+      "code_top1": 0.047619047619047616,
+      "code_top5": 0.2857142857142857
+    }
+  ],
+  "chosen_chapters_to_search": 3,
+  "heldout_declaration_agreement": {
+    "n_unique_descriptions": 22,
+    "chapter_top1": 0.3181818181818182,
+    "chapter_top3": 0.45454545454545453,
+    "code_top1": 0.0,
+    "code_top5": 0.13636363636363635
+  },
+  "pipeline_seconds": 56.97,
+  "interpretation": "External agreement is compared with historical declared codes; labels were not independently adjudicated.",
+  "limitations": [
+    "The supervised classifier predicts a 2-digit HS chapter; 8-digit line selection is a candidate-ranking step within the top predicted chapters.",
+    "The 24-row declaration holdout contains 22 distinct descriptions from two documents and uses unverified declared codes.",
+    "The internal tariff-row holdout tests generalization within the known tariff catalog, not new tariff revisions.",
+    "Chapter probabilities are model scores and have not been calibrated.",
+    "The index uses the supplied EAC CET 2022 base with updates through June 2025 and does not calculate duty."
+  ],
+  "reload_check": "passed; classifier probe label preserved after save and reload"
+}
